@@ -1,2 +1,2 @@
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-for (const file of readdirSync('/input')) writeFileSync('/output/' + file.replace(/in$/, 'out'), readFileSync('/input/' + file, 'utf8').replace(/[a-zA-Z]/g, (c) => c > 'Z' ? c.toUpperCase() : c.toLowerCase()));
+import fs from 'node:fs';
+fs.writeFileSync('/output/'+fs.readdirSync('/input')[0].slice(0,-2)+'out',fs.readFileSync('/input/'+fs.readdirSync('/input')[0]).map(b=>b^32*((b&223)>64&(b&223)<91)))
